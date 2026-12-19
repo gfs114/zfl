@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { getToken, getUserInfo } from '../utils/auth'
 
 // 免登录白名单：门户浏览与登录注册公开，摄影师详情走前缀匹配
@@ -36,8 +36,13 @@ const routes = [
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/error/NotFoundView.vue'), meta: { title: '页面不存在' } },
 ]
 
+// GitHub Pages 没有 SPA history fallback，部署构建使用 hash 路由，本地开发仍用 history。
+const history = import.meta.env.VITE_ROUTER_MODE === 'hash'
+  ? createWebHashHistory(import.meta.env.BASE_URL)
+  : createWebHistory(import.meta.env.BASE_URL)
+
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history,
   routes,
 })
 

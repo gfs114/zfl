@@ -2,9 +2,10 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '../router'
 import { clearAuth, getToken } from './auth'
+import { API_BASE_URL } from './url'
 
-// 统一 axios 实例：/api 前缀由 vite 代理转发到后端
-const service = axios.create({ baseURL: '/api/', timeout: 10000 })
+// 统一 axios 实例：本地开发经 Vite 代理，GitHub Pages 构建时指向公网后端。
+const service = axios.create({ baseURL: API_BASE_URL, timeout: 10000 })
 
 // 请求拦截器：携带 JWT
 service.interceptors.request.use((config) => {

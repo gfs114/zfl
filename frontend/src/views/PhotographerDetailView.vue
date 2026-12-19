@@ -7,6 +7,7 @@ import { getToken } from '../utils/auth'
 import PageHeader from '../components/PageHeader.vue'
 import SlotCalendarPicker from '../components/SlotCalendarPicker.vue'
 import { fmtPrice } from '../utils/orderStatus'
+import { mediaUrl } from '../utils/url'
 
 const route = useRoute()
 const router = useRouter()
@@ -82,7 +83,7 @@ onMounted(load)
     <template v-if="profile">
       <!-- 档案区：头像 + 城市/风格 + 简介 + 器材 + 口碑 -->
       <section class="profile ws-panel">
-        <img v-if="profile.avatarUrl" :src="profile.avatarUrl" :alt="profile.nickname" class="avatar" />
+        <img v-if="profile.avatarUrl" :src="mediaUrl(profile.avatarUrl)" :alt="profile.nickname" class="avatar" />
         <div v-else class="avatar avatar-fallback ws-zh">{{ (profile.nickname || '摄')[0] }}</div>
         <div class="profile-main">
           <p class="locale ws-zh">{{ profile.city }}<template v-if="profile.styleTags"> · {{ (profile.styleTags || '').split(',').join(' · ') }}</template></p>
@@ -100,7 +101,7 @@ onMounted(load)
       <section v-if="profile.portfolioUrls?.length" class="section">
         <h2 class="section-title ws-zh">作品集</h2>
         <div class="works">
-          <img v-for="(url, i) in profile.portfolioUrls" :key="i" :src="url" :alt="`${profile.nickname} 作品 ${i + 1}`" loading="lazy" />
+          <img v-for="(url, i) in profile.portfolioUrls" :key="i" :src="mediaUrl(url)" :alt="`${profile.nickname} 作品 ${i + 1}`" loading="lazy" />
         </div>
       </section>
 

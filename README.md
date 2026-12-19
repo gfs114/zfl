@@ -2,6 +2,15 @@
 
 拾光约拍是一个独立摄影约拍与成片交付平台，包含 Vue 3 前端与 Spring Boot 后端，覆盖客户、摄影师、管理员三种角色。
 
+## 在线访问
+
+- 前端展示：[GitHub Pages](https://gfs114.github.io/zfl/)
+- 后端 API：[https://shiguang.nineone.site](https://shiguang.nineone.site)
+
+推送到 `main` 分支中涉及 `frontend/**` 或部署工作流的提交后，[deploy-pages.yml](.github/workflows/deploy-pages.yml) 会自动构建并部署前端。Pages 构建使用 `/zfl/` 基础路径和 hash 路由，接口地址为 `https://shiguang.nineone.site/api/`。
+
+后端 CORS 默认允许来源 `https://gfs114.github.io`，可通过 `CORS_ALLOWED_ORIGINS`（多个来源用英文逗号分隔）覆盖。
+
 ## 主要功能
 
 - 客户：浏览摄影师、套餐与档期，预约下单，查看订单进度，在线选片与加片，查看精修、下载成片，评价与申诉。
@@ -19,6 +28,7 @@
 
 ```text
 zfl/
+├── .github/workflows/       # GitHub Pages 自动构建部署
 ├── frontend/                 # Vue 3 + Vite 前端
 │   ├── public/demo/          # 演示图片（数据库演示脚本使用）
 │   ├── src/                  # 页面、组件、路由与主题

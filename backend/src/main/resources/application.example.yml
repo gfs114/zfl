@@ -33,6 +33,9 @@ app:
     uploads-path: ${STORAGE_UPLOADS_PATH:storage/uploads}
     # 私有目录：高清无水印原图，不做静态暴露，仅经鉴权接口流式下载
     protected-path: ${STORAGE_PROTECTED_PATH:storage/protected}
+  cors:
+    # 允许调用后端的前端来源，多个用英文逗号分隔
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://gfs114.github.io}
 logging:
   level:
     com.example.shiguang: DEBUG

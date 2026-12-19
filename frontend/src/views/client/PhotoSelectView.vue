@@ -6,6 +6,7 @@ import http from '../../utils/http'
 import PageHeader from '../../components/PageHeader.vue'
 import WatermarkPhotoCard from '../../components/WatermarkPhotoCard.vue'
 import { fmtPrice } from '../../utils/orderStatus'
+import { apiUrl, mediaUrl } from '../../utils/url'
 
 const route = useRoute()
 const orderId = route.params.id
@@ -112,7 +113,7 @@ async function requestRevision() {
 
 /** 鉴权下载：仅 COMPLETED 后可用，走鉴权接口而非静态直链 */
 function download(photo) {
-  window.open(`/api/orders/${orderId}/photos/${photo.id}/download`, '_blank')
+  window.open(apiUrl(`orders/${orderId}/photos/${photo.id}/download`), '_blank')
 }
 
 onMounted(load)
@@ -131,7 +132,7 @@ onMounted(load)
         <WatermarkPhotoCard
           v-for="p in photos"
           :key="p.id"
-          :src="p.previewUrl"
+          :src="mediaUrl(p.previewUrl)"
           :name="p.photoName"
           :selected="p.selected"
           :selectable="isSelectPhase"

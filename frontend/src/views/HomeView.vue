@@ -6,6 +6,7 @@ import silent from '../utils/silentHttp'
 import HaloWindow from '../components/HaloWindow.vue'
 import { fmtPrice } from '../utils/orderStatus'
 import { getLenis } from '../utils/lenis'
+import { mediaUrl } from '../utils/url'
 
 const route = useRoute()
 const router = useRouter()
@@ -42,7 +43,7 @@ watch(
 )
 
 // 首屏窗景：取第一位摄影师的封面作品做真实窗景，无数据时保留渐变模拟
-const heroImage = computed(() => list.value[0]?.coverUrl || '')
+const heroImage = computed(() => mediaUrl(list.value[0]?.coverUrl || ''))
 
 async function load() {
   loading.value = true
@@ -219,7 +220,7 @@ onUnmounted(() => {
         <h2 class="block-title ws-zh">本周可约</h2>
         <div class="rail">
           <button v-for="p in weekly" :key="p.id" type="button" class="w-card" @click="openDetail(p)">
-            <img v-if="p.coverUrl" :src="p.coverUrl" :alt="p.nickname" class="w-cover" />
+            <img v-if="p.coverUrl" :src="mediaUrl(p.coverUrl)" :alt="p.nickname" class="w-cover" />
             <span v-else class="w-cover w-fallback ws-zh">{{ (p.nickname || '摄')[0] }}</span>
             <span class="w-name ws-zh">{{ p.nickname }}</span>
             <span class="w-meta ws-zh">{{ p.city }}<template v-if="p.nextAvailableDate"> · 最早 {{ shortDate(p.nextAvailableDate) }}</template></span>
@@ -234,7 +235,7 @@ onUnmounted(() => {
       <div v-else class="photo-grid">
         <article v-for="p in list" :key="p.id" class="p-card" @click="openDetail(p)">
           <div class="p-cover">
-            <img v-if="p.coverUrl" :src="p.coverUrl" :alt="p.nickname" loading="lazy" />
+            <img v-if="p.coverUrl" :src="mediaUrl(p.coverUrl)" :alt="p.nickname" loading="lazy" />
             <HaloWindow v-else :diameter="220" variant="glen" :halo="false" class="p-cover-fallback" />
           </div>
           <div class="p-body">

@@ -4,6 +4,7 @@ import { ElMessage } from 'element-plus'
 import http from '../../utils/http'
 import PageHeader from '../../components/PageHeader.vue'
 import { getToken } from '../../utils/auth'
+import { mediaUrl, UPLOAD_API_URL } from '../../utils/url'
 
 const formRef = ref()
 const loading = ref(false)
@@ -132,18 +133,18 @@ onMounted(load)
           <el-input v-model="form.equipmentDesc" placeholder="如 Sony A7M4 + 35mm F1.4 GM" maxlength="200" />
         </el-form-item>
         <el-form-item label="主页封面">
-          <el-upload action="/api/uploads" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onCoverSuccess">
+          <el-upload :action="UPLOAD_API_URL" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onCoverSuccess">
             <el-button class="ws-zh">上传封面</el-button>
           </el-upload>
-          <img v-if="form.coverUrl" :src="form.coverUrl" alt="封面预览" class="cover-preview" />
+          <img v-if="form.coverUrl" :src="mediaUrl(form.coverUrl)" alt="封面预览" class="cover-preview" />
         </el-form-item>
         <el-form-item label="代表作">
-          <el-upload action="/api/uploads" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onPortfolioSuccess">
+          <el-upload :action="UPLOAD_API_URL" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onPortfolioSuccess">
             <el-button class="ws-zh">添加作品</el-button>
           </el-upload>
           <div class="portfolio">
             <div v-for="(url, i) in form.portfolioUrls" :key="i" class="pf-item">
-              <img :src="url" :alt="`作品 ${i + 1}`" />
+              <img :src="mediaUrl(url)" :alt="`作品 ${i + 1}`" />
               <button type="button" class="pf-del" @click="removePortfolio(i)">×</button>
             </div>
           </div>

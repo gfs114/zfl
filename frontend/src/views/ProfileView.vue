@@ -4,6 +4,7 @@ import { ElMessage } from 'element-plus'
 import http from '../utils/http'
 import PageHeader from '../components/PageHeader.vue'
 import { getToken, getUserInfo, updateUserInfo } from '../utils/auth'
+import { mediaUrl, UPLOAD_API_URL } from '../utils/url'
 
 const profileRef = ref()
 const pwdRef = ref()
@@ -111,9 +112,9 @@ onMounted(() => {
       <section class="ws-panel">
         <h2 class="panel-title ws-zh">基本资料</h2>
         <div class="avatar-row">
-          <img v-if="profile.avatarUrl" :src="profile.avatarUrl" alt="头像" class="avatar" />
+          <img v-if="profile.avatarUrl" :src="mediaUrl(profile.avatarUrl)" alt="头像" class="avatar" />
           <div v-else class="avatar avatar-fallback ws-zh">{{ (profile.nickname || '拾')[0] }}</div>
-          <el-upload action="/api/uploads" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onAvatarSuccess">
+          <el-upload :action="UPLOAD_API_URL" :headers="uploadHeaders" :show-file-list="false" accept=".jpg,.jpeg,.png,.webp" :on-success="onAvatarSuccess">
             <el-button class="ws-zh">更换头像</el-button>
           </el-upload>
         </div>

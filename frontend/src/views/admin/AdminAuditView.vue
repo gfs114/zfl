@@ -4,6 +4,7 @@ import { ElMessage } from 'element-plus'
 import http from '../../utils/http'
 import PageHeader from '../../components/PageHeader.vue'
 import { fmtPrice } from '../../utils/orderStatus'
+import { mediaUrl } from '../../utils/url'
 
 const activeTab = ref('photographer') // photographer 资质审核 / package 套餐审核
 const loading = ref(false)
@@ -83,7 +84,7 @@ onMounted(load)
           <span v-if="p.equipmentDesc" class="a-meta ws-zh">器材 · {{ p.equipmentDesc }}</span>
         </div>
         <div v-if="p.portfolioUrls?.length" class="a-works">
-          <img v-for="(url, i) in p.portfolioUrls.slice(0, 4)" :key="i" :src="url" :alt="`代表作 ${i + 1}`" />
+          <img v-for="(url, i) in p.portfolioUrls.slice(0, 4)" :key="i" :src="mediaUrl(url)" :alt="`代表作 ${i + 1}`" />
         </div>
         <div class="a-actions">
           <el-button size="small" type="primary" class="ws-zh" @click="openAudit(p, true)">通过</el-button>

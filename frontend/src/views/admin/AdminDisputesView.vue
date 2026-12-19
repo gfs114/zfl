@@ -5,6 +5,7 @@ import http from '../../utils/http'
 import PageHeader from '../../components/PageHeader.vue'
 import OrderStatusTimeline from '../../components/OrderStatusTimeline.vue'
 import { fmtPrice, statusOf } from '../../utils/orderStatus'
+import { mediaUrl } from '../../utils/url'
 
 const loading = ref(false)
 const list = ref([])
@@ -92,7 +93,7 @@ onMounted(load)
           <h3 class="dd-title ws-zh">客户申诉</h3>
           <p class="dd-text ws-zh">{{ detail.description }}</p>
           <div v-if="detail.evidenceUrls?.length" class="dd-evidence">
-            <img v-for="(url, i) in detail.evidenceUrls" :key="i" :src="url" :alt="`举证 ${i + 1}`" />
+            <img v-for="(url, i) in detail.evidenceUrls" :key="i" :src="mediaUrl(url)" :alt="`举证 ${i + 1}`" />
           </div>
         </section>
 
