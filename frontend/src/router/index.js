@@ -68,7 +68,7 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta?.title ? `${to.meta.title} · 拾光约拍` : '拾光约拍'
+  document.title = to.meta?.title || '独立摄影约拍平台'
 })
 
 export default router
