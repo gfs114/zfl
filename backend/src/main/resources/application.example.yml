@@ -36,6 +36,8 @@ app:
   cors:
     # 允许调用后端的前端来源，多个用英文逗号分隔
     allowed-origins: ${CORS_ALLOWED_ORIGINS:https://gfs114.github.io}
+    # 本地 Vite 开发服务器的来源匹配（支持任意端口）
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*}
 logging:
   level:
     com.example.shiguang: DEBUG
