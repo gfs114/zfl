@@ -1,0 +1,82 @@
+/* Element Plus 深色主题覆写：把组件库颜色映射到 Window Serif 令牌，保持黄昏夜色语言 */
+html.dark {
+  /* 主色用唯一的青色强调，悬停/激活走明暗梯度 */
+  --el-color-primary: #8DD4E9;
+  --el-color-primary-light-3: #6FB9D2;
+  --el-color-primary-light-5: #4E93AC;
+  --el-color-primary-light-7: #3E8EA6;
+  --el-color-primary-light-8: #357A90;
+  --el-color-primary-light-9: #2C667A;
+  --el-color-primary-dark-2: #A5DFF1;
+  --el-color-success: #7FB98E;
+  --el-color-warning: #E0B878;
+  --el-color-danger: #E08585;
+  --el-color-error: #E08585;
+  --el-color-info: #8A969C;
+
+  /* 背景三层：夜色底 → field → 提亮 */
+  --el-bg-color: #15313F;
+  --el-bg-color-page: #0A1820;
+  --el-bg-color-overlay: #1F3E4D;
+  --el-fill-color: rgba(255, 255, 255, 0.08);
+  --el-fill-color-light: rgba(255, 255, 255, 0.05);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.03);
+  --el-fill-color-extra-light: rgba(255, 255, 255, 0.02);
+  --el-fill-color-dark: rgba(255, 255, 255, 0.12);
+  --el-fill-color-darker: rgba(255, 255, 255, 0.16);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.04);
+
+  /* 文字：暖白主文 + 两级灰 */
+  --el-text-color-primary: #F4F1EA;
+  --el-text-color-regular: #C8CDD0;
+  --el-text-color-secondary: #8A969C;
+  --el-text-color-placeholder: #8A969C;
+  --el-text-color-disabled: #5A666C;
+
+  /* 边框发丝线 */
+  --el-border-color: rgba(255, 255, 255, 0.16);
+  --el-border-color-light: rgba(255, 255, 255, 0.12);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.09);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.06);
+
+  /* 组件库字体：Toast/表单/表格等 UI 文本用无衬线正常体，中文不再回退宋体 */
+  --el-font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Segoe UI', system-ui, sans-serif;
+
+  /* 圆角：组件级小圆角，避免「一个半径用到底」 */
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 9999px;
+
+  /* 阴影克制：仅浮层保留 */
+  --el-box-shadow: 0 8px 32px rgba(4, 11, 16, 0.45);
+  --el-box-shadow-light: 0 4px 16px rgba(4, 11, 16, 0.35);
+  --el-box-shadow-lighter: 0 2px 8px rgba(4, 11, 16, 0.3);
+}
+
+/* 主按钮：夜色底上的青色要压住，文字用夜色而不是白 */
+html.dark .el-button--primary {
+  --el-button-text-color: #0A1820;
+  --el-button-hover-text-color: #0A1820;
+}
+
+/* 表格与卡片去厚重感 */
+html.dark .el-table {
+  --el-table-header-bg-color: rgba(255, 255, 255, 0.04);
+  --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.06);
+}
+html.dark .el-card {
+  --el-card-bg-color: rgba(255, 255, 255, 0.04);
+  border-color: var(--el-border-color-lighter);
+}
+
+/* 弹层与下拉：提亮 field + 玻璃描边 */
+html.dark .el-dialog,
+html.dark .el-drawer,
+html.dark .el-message-box {
+  --el-dialog-bg-color: #1F3E4D;
+}
+html.dark .el-popper.is-light {
+  --el-bg-color-overlay: #1F3E4D;
+  border-color: rgba(255, 255, 255, 0.16);
+}

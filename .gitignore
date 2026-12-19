@@ -1,0 +1,24 @@
+# Local configuration / secrets
+backend/src/main/resources/application.yml
+backend/src/main/resources/application-local.yml
+.env
+.env.*
+!.env.example
+
+# Runtime uploads and private originals
+backend/storage/
+
+# Dependencies, build output and logs
+node_modules/
+dist/
+target/
+*.log
+
+# IDE / local tooling
+.idea/
+.vscode/
+.arts/
+.codeartsdoer/
+.security/
+.DS_Store
+Thumbs.db

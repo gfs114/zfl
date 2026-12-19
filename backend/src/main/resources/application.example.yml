@@ -1,0 +1,38 @@
+# 复制为 application.yml 后使用；application.yml 已被 .gitignore 忽略，不要提交真实凭据。
+# 启动前通过环境变量提供 DB_PASSWORD 与 JWT_SECRET（JWT_SECRET 至少 32 字节）。
+server:
+  port: 8080
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:shiguang_photo_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+jwt:
+  # 本地运行时通过环境变量 JWT_SECRET 注入足够长的随机密钥
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+app:
+  storage:
+    # 公开目录：头像/作品集/水印预览图/举证图，映射为 /uploads/** 静态资源
+    uploads-path: ${STORAGE_UPLOADS_PATH:storage/uploads}
+    # 私有目录：高清无水印原图，不做静态暴露，仅经鉴权接口流式下载
+    protected-path: ${STORAGE_PROTECTED_PATH:storage/protected}
+logging:
+  level:
+    com.example.shiguang: DEBUG

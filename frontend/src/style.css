@@ -1,0 +1,85 @@
+/* 全局基座：Window Serif 夜色画布 + 中文排印，令牌全部来自 theme/tokens.css */
+@import './assets/theme/tokens.css';
+
+:root {
+  color-scheme: dark;
+  /* UI 正文用无衬线正常体，衬线字体仅保留给装饰性大标题（--ws-serif） */
+  font-family: var(--ws-sans);
+  font-weight: 400;
+  font-size: var(--ws-fs-body);
+  line-height: var(--ws-lh-body);
+  color: var(--ws-text);
+  background: var(--ws-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+/* 中文排印：规范要求的宽字距与行长，且中文标题严禁负字距 */
+:lang(zh),
+.ws-zh {
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+/* 页面通用容器：桌面居中宽栏，移动端收紧 */
+.ws-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px var(--ws-margin) 64px; /* 顶部留出固定导航高度 */
+}
+@media (max-width: 768px) {
+  .ws-page {
+    padding: 72px 16px 48px;
+  }
+}
+
+/* 页面标题层级：只靠字号与颜色，绝不加粗 */
+.ws-page-title {
+  margin: 0;
+  font-size: var(--ws-fs-screen-title);
+  font-weight: 400;
+  line-height: var(--ws-lh-title);
+  color: var(--ws-ink);
+}
+.ws-page-subtitle {
+  margin: 6px 0 0;
+  font-size: var(--ws-fs-place);
+  color: var(--ws-secondary);
+}
+
+/* 玻璃面板：工作台与表单共用的唯一容器质感 */
+.ws-panel {
+  background: var(--ws-glass);
+  border: 0.5px solid var(--ws-glass-stroke);
+  border-radius: var(--ws-r-sheet);
+  backdrop-filter: blur(20px);
+  padding: var(--ws-margin);
+}
+
+/* 空状态：细环 + 一行引导文案（DESIGN.md 口径） */
+.ws-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 0;
+  color: var(--ws-tertiary);
+}
+.ws-empty::before {
+  content: '';
+  width: 72px;
+  height: 72px;
+  border-radius: var(--ws-r-pill);
+  border: 1px solid var(--ws-halo);
+  opacity: 0.5;
+}

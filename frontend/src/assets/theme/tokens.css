@@ -1,0 +1,75 @@
+/* Window Serif 统一设计令牌 —— 数值唯一来源，全部取自 DESIGN.md，禁止在组件内写死色值/字号 */
+
+:root {
+  /* ---- 墨色（深色主模式） ---- */
+  --ws-ink: #F4F1EA;            /* 暖白：标题/正文/选中态 */
+  --ws-text: #F4F1EA;
+  --ws-secondary: #C8CDD0;      /* 地点/副标题 */
+  --ws-tertiary: #8A969C;       /* 标签/说明/未选中过滤器，仅元数据 */
+  --ws-initial: #DCE7EA;        /* 首字下沉 */
+  --ws-halo: #8DD4E9;           /* 全屏唯一的色相：光环/高亮柱 */
+  --ws-halo-echo: #78AABA66;    /* 回音弧（40%） */
+  --ws-bar: #B9B0AE;            /* 图表暖灰柱 */
+
+  /* ---- 表面 ---- */
+  --ws-canvas: #0A1820;         /* 夜色底 */
+  --ws-field: #15313F;          /* 浏览屏底色 */
+  --ws-field-lifted: #1F3E4D;   /* 底色上沿提亮 / 瓷片描圈 */
+  --ws-dusk: #453137;           /* 暮紫：统计/傍晚屏 */
+  --ws-dusk-deep: #2E2226;
+  --ws-scrim: #0A1820D9;        /* 图片底部 85% 暗化 */
+  --ws-glass: #FFFFFF24;        /* 烟玻璃 14% */
+  --ws-glass-pressed: #FFFFFF38;/* 按下 22% */
+  --ws-glass-stroke: #FFFFFF4D; /* 玻璃描边 30% */
+  --ws-hairline: #FFFFFF1F;     /* 发丝线 12% */
+
+  /* ---- 浅色（仅设置页预留） ---- */
+  --ws-light-canvas: #F4F1EA;
+  --ws-light-surface: #FBF9F4;
+  --ws-light-hairline: #D9D4CA;
+  --ws-light-ink: #1E2A30;
+  --ws-light-secondary: #4F5C62;
+  --ws-light-tertiary: #7D878C;
+  --ws-light-halo: #3E8EA6;
+
+  /* ---- 字体 ---- */
+  /* 衬线仅用于品牌大标题装饰；UI 正文与组件库统一走无衬线正常体 */
+  --ws-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', serif;
+  --ws-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Segoe UI', system-ui, sans-serif;
+
+  /* ---- 字级（字重一律 400，层级只靠字号与颜色） ---- */
+  --ws-fs-display: 30px;      --ws-lh-display: 1.15;  --ws-ls-display: 0.2px;
+  --ws-fs-screen-title: 28px; --ws-lh-title: 1.15;    --ws-ls-title: 0.2px;
+  --ws-fs-place: 17px;        --ws-lh-place: 1.3;     --ws-ls-place: 0.1px;
+  --ws-fs-body: 17px;         --ws-lh-body: 1.5;
+  --ws-fs-initial: 78px;      --ws-lh-initial: 0.9;
+  --ws-fs-figure: 24px;       --ws-lh-figure: 1.0;    --ws-ls-figure: 0.3px;
+  --ws-fs-row: 16px;          --ws-lh-row: 1.3;
+  --ws-fs-tile-title: 15px;   --ws-lh-tile: 1.2;      --ws-ls-tile: 0.1px;
+  --ws-fs-button: 15px;       --ws-lh-button: 1.0;    --ws-ls-button: 0.2px;
+  --ws-fs-filter: 13px;       --ws-lh-filter: 1.0;    --ws-ls-filter: 0.3px;
+  --ws-fs-tag: 12px;          --ws-lh-tag: 1.2;       --ws-ls-tag: 0.4px;
+  --ws-fs-caption: 11px;      --ws-lh-caption: 1.2;   --ws-ls-caption: 0.4px;
+
+  /* ---- 圆角 ---- */
+  --ws-r-pill: 9999px;     /* 光环/瓷片/图标钮 */
+  --ws-r-capsule: 20px;    /* 胶囊按钮 */
+  --ws-r-sheet: 24px;      /* 底部卡片 */
+  --ws-r-rule: 0;
+
+  /* ---- 间距与尺寸 ---- */
+  --ws-margin: 24px;
+  --ws-window: 322px;      /* 光环之窗直径 */
+  --ws-tile: 128px;        /* 网格瓷片直径 */
+  --ws-grid-gap: 22px;
+  --ws-section-gap: 28px;
+  --ws-row-height: 41px;
+  --ws-button-height: 40px;
+  --ws-icon-button: 44px;
+
+  /* ---- 动效 ---- */
+  --ws-press-scale: 0.97;
+  --ws-press-duration: 120ms;
+}
